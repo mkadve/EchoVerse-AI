@@ -1,0 +1,92 @@
+{
+  "file": "EchoVerse-Mobile",
+  "frames": [
+    {
+      "name": "Voice Chat",
+      "size": { "width": 390, "height": 844 },
+      "background": "#050915",
+      "elements": [
+        {
+          "type": "avatarOrb",
+          "position": { "x": 195, "y": 160 },
+          "radius": 110,
+          "gradient": ["#5C6CFF", "#FF4FD8"],
+          "emotionLabel": "Serene"
+        },
+        {
+          "type": "waveform",
+          "position": { "x": 24, "y": 280 },
+          "width": 342,
+          "height": 120,
+          "style": "lottie",
+          "glow": true
+        },
+        {
+          "type": "button",
+          "label": "Hold to Record",
+          "position": { "x": 95, "y": 620 },
+          "size": { "width": 200, "height": 60 },
+          "shape": "pill",
+          "gradient": ["#FF4FD8", "#20E3B2"]
+        },
+        {
+          "type": "timelineCard",
+          "timestamp": "Now",
+          "userText": "I can't sleep lately...",
+          "aiText": "Let me wrap you in calm tonight",
+          "emotion": "Soothing",
+          "actions": ["Replay", "Save", "Share"],
+          "position": { "x": 24, "y": 700 }
+        }
+      ]
+    },
+    {
+      "name": "Subscription Paywall",
+      "size": { "width": 390, "height": 844 },
+      "background": "#050915",
+      "elements": [
+        { "type": "heroTitle", "text": "Unlock Diamond Resonance", "position": { "x": 40, "y": 80 } },
+        {
+          "type": "tierCard",
+          "tier": "Pro",
+          "price": "$9.99/mo",
+          "features": ["Unlimited Roleplay", "XP Boost", "All Standard Voices"],
+          "position": { "x": 24, "y": 200 }
+        },
+        {
+          "type": "tierCard",
+          "tier": "Diamond",
+          "price": "$19.99/mo",
+          "features": ["Emotional Memory", "Custom Characters", "Daily Story Worlds"],
+          "accent": "#F7C948",
+          "position": { "x": 24, "y": 380 }
+        },
+        {
+          "type": "ctaButton",
+          "text": "Start 7-day Immersion",
+          "position": { "x": 70, "y": 620 },
+          "width": 250,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "name": "Onboarding",
+      "size": { "width": 390, "height": 844 },
+      "elements": [
+        { "type": "stepIndicator", "current": 2, "total": 4, "position": { "x": 195, "y": 80 } },
+        { "type": "prompt", "text": "Choose your first realm", "position": { "x": 40, "y": 150 } },
+        {
+          "type": "cardGrid",
+          "cards": [
+            { "title": "Romantic", "art": "aurora1.png" },
+            { "title": "Mystery", "art": "nebula2.png" },
+            { "title": "Therapist", "art": "calm3.png" },
+            { "title": "Anime", "art": "anime4.png" }
+          ],
+          "position": { "x": 24, "y": 220 }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+openapi: 3.1.0
+info:
+  title: EchoVerse AI API
+  version: 0.1.0
+  description: >-
+    Voice-first conversational API powering the EchoVerse AI mobile and admin applications.
+servers:
+  - url: https://api.echoverse.ai/v1
+security:
+  - BearerAuth: []
+tags:
+  - name: Auth
+  - name: Profiles
+  - name: Conversations
+  - name: Voices
+  - name: Subscriptions
+  - name: Admin
+paths:
+  /auth/magic-link:
+    post:
+      tags: [Auth]
+      summary: Request a magic-login link.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                redirectUri:
+                  type: string
+              required: [email]
+      responses:
+        '204': { description: Link sent }
+  /auth/token:
+    post:
+      tags: [Auth]
+      summary: Exchange magic link/OAuth code for tokens.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                provider:
+                  type: string
+                  enum: [magic_link, google, apple]
+              required: [code]
+      responses:
+        '200':
+          description: Auth tokens
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokens'
+  /profiles/me:
+    get:
+      tags: [Profiles]
+      summary: Fetch the authenticated user profile, memory stats, and streak progress.
+      responses:
+        '200':
+          description: Profile payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+  /voices:
+    get:
+      tags: [Voices]
+      summary: List available voice packs and custom characters.
+      parameters:
+        - in: query
+          name: tier
+          schema:
+            type: string
+            enum: [free, pro, diamond]
+      responses:
+        '200':
+          description: Voice catalog
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  voices:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Voice'
+  /voices/{voiceId}:
+    get:
+      tags: [Voices]
+      summary: Retrieve a specific voice including emotional traits and pricing.
+      parameters:
+        - in: path
+          name: voiceId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Voice
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Voice'
+  /conversations:
+    post:
+      tags: [Conversations]
+      summary: Initiate a conversation turn after uploading audio.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConversationInput'
+      responses:
+        '200':
+          description: AI response payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConversationTurn'
+  /conversations/{id}:
+    get:
+      tags: [Conversations]
+      summary: Fetch a conversation thread with transcripts, emotions, and XP.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Conversation thread
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  conversationId:
+                    type: string
+                  turns:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ConversationTurn'
+  /subscriptions/tiers:
+    get:
+      tags: [Subscriptions]
+      summary: List subscription tiers, benefits, and upsells.
+      responses:
+        '200':
+          description: Tier catalog
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SubscriptionTier'
+  /subscriptions/checkout:
+    post:
+      tags: [Subscriptions]
+      summary: Create checkout session for Stripe/Razorpay.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tierId:
+                  type: string
+                provider:
+                  type: string
+                  enum: [stripe, razorpay]
+                successUrl:
+                  type: string
+                cancelUrl:
+                  type: string
+              required: [tierId, provider]
+      responses:
+        '200':
+          description: Checkout payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url:
+                    type: string
+                  sessionId:
+                    type: string
+  /admin/voices:
+    post:
+      tags: [Admin]
+      summary: Create or update a voice profile.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Voice'
+      responses:
+        '201': { description: Voice created }
+  /admin/experiments:
+    post:
+      tags: [Admin]
+      summary: Configure an A/B test.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Experiment'
+      responses:
+        '201': { description: Experiment created }
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    AuthTokens:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        expiresIn:
+          type: integer
+    Profile:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        tier:
+          type: string
+        streakDays:
+          type: integer
+        xp:
+          type: integer
+        moodMeter:
+          type: string
+        unlockedTraits:
+          type: array
+          items:
+            type: string
+    Voice:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+        tier:
+          type: string
+          enum: [free, pro, diamond]
+        stylePreset:
+          type: string
+        traits:
+          type: array
+          items:
+            type: string
+        description:
+          type: string
+        sampleUrl:
+          type: string
+        emotionalRange:
+          type: array
+          items:
+            type: string
+    ConversationInput:
+      type: object
+      properties:
+        voiceId:
+          type: string
+        roleplayMode:
+          type: string
+        audioUrl:
+          type: string
+        transcription:
+          type: string
+        metadata:
+          type: object
+          properties:
+            mood:
+              type: string
+            energy:
+              type: number
+            customCharacterId:
+              type: string
+      required: [voiceId, audioUrl]
+    ConversationTurn:
+      type: object
+      properties:
+        conversationId:
+          type: string
+        turnId:
+          type: string
+        userTranscript:
+          type: string
+        aiTranscript:
+          type: string
+        aiEmotion:
+          type: string
+        audioUrl:
+          type: string
+        xpAwarded:
+          type: integer
+        streakStatus:
+          type: string
+        traitsUnlocked:
+          type: array
+          items:
+            type: string
+    SubscriptionTier:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        price:
+          type: number
+        currency:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        limits:
+          type: object
+          additionalProperties:
+            type: string
+    Experiment:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        hypothesis:
+          type: string
+        variants:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              config:
+                type: object
+        metrics:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum: [draft, running, paused, completed]

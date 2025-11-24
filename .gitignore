@@ -1,0 +1,7 @@
+node_modules
+.dist
+.DS_Store
+apps/**/node_modules
+apps/**/.expo
+apps/**/dist
+package-lock.json
