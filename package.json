@@ -1,0 +1,12 @@
+{
+  "name": "echoverse-ai",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev:mobile": "cd apps/mobile && expo start",
+    "dev:admin": "cd apps/admin && next dev",
+    "dev:landing": "cd apps/landing && next dev",
+    "dev:backend": "cd apps/backend && nest start --watch"
+  }
+}

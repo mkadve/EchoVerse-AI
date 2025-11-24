@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background: #050915;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: radial-gradient(circle at 10% 20%, rgba(92, 108, 255, 0.25), transparent 55%),
+    #050915;
+  color: #f5f6ff;
+}
+
+.card {
+  @apply rounded-3xl border border-white/5 bg-white/5 p-6 backdrop-blur;
+}

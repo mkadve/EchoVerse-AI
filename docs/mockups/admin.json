@@ -1,0 +1,34 @@
+{
+  "file": "EchoVerse-Admin",
+  "frames": [
+    {
+      "name": "Dashboard",
+      "size": { "width": 1440, "height": 900 },
+      "background": "#0B0F1C",
+      "elements": [
+        { "type": "statCard", "title": "DAU", "value": "182k", "delta": "+12%", "position": { "x": 32, "y": 120 } },
+        { "type": "statCard", "title": "Retention D30", "value": "42%", "delta": "+3%", "position": { "x": 260, "y": 120 } },
+        { "type": "chart", "chartType": "area", "title": "Voice Mode Mix", "position": { "x": 32, "y": 260 }, "size": { "width": 640, "height": 320 } },
+        { "type": "table", "title": "Active Experiments", "columns": ["Name", "Status", "Primary Metric"], "rows": 4, "position": { "x": 704, "y": 260 }, "size": { "width": 704, "height": 320 } }
+      ]
+    },
+    {
+      "name": "Voice Manager",
+      "size": { "width": 1440, "height": 900 },
+      "elements": [
+        { "type": "list", "itemCount": 8, "columns": ["Voice", "Tier", "Emotion Bandwidth", "CTR"], "position": { "x": 48, "y": 140 } },
+        { "type": "formPanel", "title": "Edit Voice", "fields": ["Display Name", "Category", "Traits", "TT S Config"], "position": { "x": 900, "y": 140 } },
+        { "type": "preview", "label": "Sample Playback", "position": { "x": 900, "y": 500 }, "size": { "width": 420, "height": 220 } }
+      ]
+    },
+    {
+      "name": "A/B Testing",
+      "size": { "width": 1440, "height": 900 },
+      "elements": [
+        { "type": "wizard", "steps": ["Hypothesis", "Variants", "Targeting", "Launch"], "currentStep": 2, "position": { "x": 280, "y": 120 } },
+        { "type": "variantCard", "title": "Variant A — Calm Therapist", "metrics": { "CVR": "3.2%" }, "position": { "x": 320, "y": 260 } },
+        { "type": "variantCard", "title": "Variant B — Sarcastic", "metrics": { "CVR": "5.1%" }, "position": { "x": 760, "y": 260 } }
+      ]
+    }
+  ]
+}
